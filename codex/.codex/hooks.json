@@ -8,6 +8,14 @@
             "command": "/Users/white1/dev/my-stuff/copilot-metrics/.venv/bin/python -m copilot_metrics record-interruption --provider codex --event PermissionRequest --output /Users/white1/.local/state/copilot-metrics/codex.jsonl"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event attention --agent codex"
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -19,6 +27,64 @@
           }
         ],
         "matcher": "request_user_input"
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent codex"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent codex"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event idle --agent codex"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event idle --agent codex"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event end --agent codex"
+          }
+        ]
       }
     ]
   }

@@ -8,6 +8,15 @@ trust_level = "trusted"
 [projects."/Users/white1/dev/scratchpad/testing"]
 trust_level = "trusted"
 
+[projects."/Users/white1/dev/my-stuff/dotfiles"]
+trust_level = "trusted"
+
+[projects."/Users/white1/dev/my-stuff/copilot-metrics"]
+trust_level = "trusted"
+
+[projects."/Users/white1/dev/my-stuff/cost-dashboard"]
+trust_level = "trusted"
+
 [tui]
 screen_reader_detection_done = true
 
@@ -72,6 +81,39 @@ enabled = true
 
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
+
+[hooks.state]
+
+[hooks.state."/Users/white1/.codex/hooks.json:pre_tool_use:0:0"]
+trusted_hash = "sha256:3244a96ab5410b517a226a49f631d6e779cd77318e56a383e4c4943781d1b724"
+
+[hooks.state."/Users/white1/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:213c42d044c32b195364b9cf05e7f88fde658adaec50e0e3fbb3c00105f6f6a4"
+
+[hooks.state."/Users/white1/.codex/hooks.json:pre_tool_use:1:0"]
+trusted_hash = "sha256:03370a814f2028428e82566fb8075ce4d3619b42b43728e6934480edca29baf4"
+
+[hooks.state."/Users/white1/.codex/hooks.json:permission_request:1:0"]
+trusted_hash = "sha256:e4c02ccaad2a499fff18e53ef6eccd29b86e3dbc487b0ba0aea7f593e454c16e"
+
+[hooks.state."/Users/white1/.codex/hooks.json:post_tool_use:0:0"]
+trusted_hash = "sha256:17016868f6b94cfc922f8aa81ecbeebc916529e0568805bd319a76291bea245d"
+
+[hooks.state."/Users/white1/.codex/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:b26bfa64a43b1ff61d7712511598d026ca6ee90e875c9ef07b349b9ee88e76d5"
+
+[hooks.state."/Users/white1/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:6cf54183508e09a32518dbe07201722bb445254229a82c5c63e376a752c7022d"
+enabled = true
+
+[hooks.state."/Users/white1/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:9b2d94f6d273b7a29724f4c45c613d9a8e8b4205e23a319ed88c7b5a51cb16a1"
+
+[hooks.state."/Users/white1/.codex/hooks.json:interrupt:0:0"]
+trusted_hash = "sha256:a89a17415a3e547f0bcff2f6ba532f466a01e3019d892ac2d93e972ec2bcea2b"
+
+[hooks.state."/Users/white1/.codex/hooks.json:user_prompt_submit:1:0"]
+trusted_hash = "sha256:7615b2ab2d153d6f84a808cd1f779a540ce808c125c981c47da5c396a7f4595d"
 
 [mcp_servers.codegraph]
 command = "codegraph"

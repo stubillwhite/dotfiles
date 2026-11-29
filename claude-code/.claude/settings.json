@@ -2,6 +2,12 @@
   "env": {
     "DISABLE_AUTOUPDATER": "1"
   },
+  "permissions": {
+    "allow": [
+      "Bash(duckdb *)",
+      "mcp__codegraph__*"
+    ]
+  },
   "hooks": {
     "Notification": [
       {
@@ -14,13 +20,31 @@
         ]
       },
       {
+        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog",
         "hooks": [
           {
             "type": "command",
             "command": "/Users/white1/dev/my-stuff/copilot-metrics/.venv/bin/python -m copilot_metrics record-interruption --provider claude --event Notification --output /Users/white1/.local/state/copilot-metrics/claude.jsonl"
           }
-        ],
-        "matcher": "permission_prompt|elicitation_dialog|elicitation_url_dialog"
+        ]
+      },
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event attention --agent claude"
+          }
+        ]
+      },
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event attention --agent claude"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -29,6 +53,14 @@
           {
             "type": "command",
             "command": "codegraph prompt-hook"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent claude"
           }
         ]
       }
@@ -45,13 +77,21 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "AskUserQuestion",
         "hooks": [
           {
             "type": "command",
             "command": "/Users/white1/dev/my-stuff/copilot-metrics/.venv/bin/python -m copilot_metrics record-interruption --provider claude --event PreToolUse --output /Users/white1/.local/state/copilot-metrics/claude.jsonl"
           }
-        ],
-        "matcher": "AskUserQuestion"
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent claude"
+          }
+        ]
       }
     ],
     "ElicitationResult": [
@@ -63,12 +103,39 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event working --agent claude"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event idle --agent claude"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.tmux/plugins/tmux-archivist/bin/archivist event end --agent claude"
+          }
+        ]
+      }
     ]
   },
-  "permissions": {
-    "allow": [
-      "Bash(duckdb *)",
-      "mcp__codegraph__*"
-    ]
+  "enabledPlugins": {
+    "lua-lsp@claude-plugins-official": true
   }
 }
