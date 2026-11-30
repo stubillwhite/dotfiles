@@ -92,7 +92,7 @@ Core principle: Functional programming with immutable data. Self-documenting cod
 - Local mutation is acceptable when callers cannot observe it (for example, building a collection inside one pure function); never mutate shared or passed-in data
 - Prefer small pure functions wherever possible
 - Avoid nested if/else - use early returns or composition
-- No comments - code should be self-documenting
+- No comments that restate the code. Comment only the non-obvious why (a workaround, a constraint, a surprising choice), and never edit or delete existing comments unless the change makes them wrong.
 - Prefer options objects over positional parameters
 - Use functional idioms (map, filter, reduce) over loops
 
