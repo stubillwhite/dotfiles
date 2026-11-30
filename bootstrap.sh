@@ -179,3 +179,13 @@ fi
 
 # Default to personal config until reconfigured
 create-link "$HOME/.ssh" "ssh/.ssh/ssh-configs/personal-ssh-config" config
+
+# AI instructions                   {{{2
+# ======================================
+
+if output=$(ai-instructions/check 2>&1); then
+    msg_success "Exists:  AI instruction files -> ai-instructions/AGENTS.md"
+else
+    msg_error "Error:   AI instruction files out of sync"
+    printf '%s\n' "$output"
+fi
