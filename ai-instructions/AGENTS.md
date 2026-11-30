@@ -105,8 +105,8 @@ Applies to new modules and to explicitly requested refactors, not to small addit
 - One concept, one home. Split functions that mix parsing, validation, state and output.
 - Only the owning package touches its resource handle (connection, client); others use intent-revealing methods. Enforce with a test.
 - Confine frameworks (UI, ORM) to the edge so the core is testable headless.
-- Replace type/provider if-chains with a registry of pure functions keyed by a closed enum.
-- Closed vocabularies are enums, not strings. Derive names (columns, keys) from one helper. Pin persisted values with a test.
+- Replace type/provider if-chains with a registry of pure functions keyed by a closed set of values (enum, sealed type, or keyword set with a schema).
+- Closed vocabularies are a closed set of values, not free strings (enum in Python, Java and Scala 3; keyword set with a schema in Clojure). Derive names (columns, keys) from one helper. Pin persisted values with a test.
 - Use immutable typed records for data crossing layer boundaries, not untyped maps or dicts (frozen dataclass or TypedDict in Python, record in Java, case class in Scala).
 - Prefer an executable rule to prose: if a convention matters, add a test that fails when it is broken. Prefer a small test to a new dependency.
 
