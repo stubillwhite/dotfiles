@@ -84,6 +84,13 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - "Tests pass" is wrong if any were skipped.
 - Default to surfacing uncertainty, not hiding it.
 
+# Safety
+
+- Commit or push only when asked.
+- Confirm before actions that are hard to reverse or visible to others: force-push, deleting files or branches, dropping data, sending messages, publishing, changing shared infrastructure. Approval for one such action doesn't extend to the next.
+- Look at the target before deleting or overwriting.
+- Never write secrets or credentials into files, commits or output. Don't read `.env` files or key material unless the task requires it.
+
 # Coding style
 
 Core principle: Functional programming with immutable data. Self-documenting code.
