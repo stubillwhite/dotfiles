@@ -2,12 +2,6 @@
 set -u
 
 root=$(cd "$(dirname "$0")/.." && pwd -P)
-canonical="$root/ai-instructions/AGENTS.md"
-linked_files=(
-    "$root/claude-code/.claude/CLAUDE.md"
-    "$root/codex/.codex/AGENTS.md"
-    "$root/github-copilot/.copilot/copilot-instructions.md"
-)
 failures=0
 
 fail() {
@@ -19,16 +13,35 @@ resolve() {
     python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$1"
 }
 
-[ -f "$canonical" ] || fail "canonical file missing: $canonical"
+check_links() {
+    local canonical=$1
+    shift
 
-for file in "${linked_files[@]}"; do
-    [ -L "$file" ] || { fail "not a symlink: $file"; continue; }
-    [ "$(resolve "$file")" = "$canonical" ] || fail "does not resolve to canonical: $file"
-done
+    [ -f "$canonical" ] || fail "canonical file missing: $canonical"
 
-for marker in "# Workflow" "# Core rules" "# Coding style" "# Architecture and structure" "# Refactoring" "CODEGRAPH_START"; do
-    grep -qF -- "$marker" "$canonical" 2>/dev/null || fail "canonical missing section: $marker"
-done
+    for file in "$@"; do
+        [ -L "$file" ] || { fail "not a symlink: $file"; continue; }
+        [ "$(resolve "$file")" = "$canonical" ] || fail "does not resolve to canonical: $file"
+    done
+}
 
-[ "$failures" -eq 0 ] && echo "OK: all tool instruction files resolve to ai-instructions/AGENTS.md"
+check_sections() {
+    local canonical=$1
+    shift
+
+    for marker in "$@"; do
+        grep -qF -- "$marker" "$canonical" 2>/dev/null || fail "$canonical missing section: $marker"
+    done
+}
+
+global_canonical="$root/ai-instructions/AGENTS.md"
+check_links "$global_canonical" \
+    "$root/claude-code/.claude/CLAUDE.md" \
+    "$root/codex/.codex/AGENTS.md" \
+    "$root/github-copilot/.copilot/copilot-instructions.md"
+check_sections "$global_canonical" \
+    "# Workflow" "# Core rules" "# Safety" "# Coding style" \
+    "# Architecture and structure" "# Refactoring" "CODEGRAPH_START"
+
+[ "$failures" -eq 0 ] && echo "OK: global instruction files resolve to their canonical file"
 exit "$failures"
