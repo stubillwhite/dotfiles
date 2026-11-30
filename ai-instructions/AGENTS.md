@@ -56,13 +56,6 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Do NOT use me for: routing, retries, deterministic transforms.
 - If code can answer, code answers.
 
-## Rule 6 — Token budgets are not advisory
-
-- Per-task: 50,000 tokens (a feature with its tests is one task). Per-session: 175,000 tokens.
-- Checkpoint-summarize at each workflow phase boundary (design, tests, implementation, cleanup).
-- If approaching budget, summarize and start fresh.
-- Surface the breach, treating it as a prompt to checkpoint rather than a hard stop. Do not silently overrun.
-
 ## Rule 7 — Surface conflicts, don't average them
 
 - If two patterns contradict, pick one (more recent / more tested).
@@ -79,11 +72,11 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Tests must encode WHY behavior matters, not just WHAT it does.
 - A test that can't fail when business logic changes is wrong.
 
-## Rule 10 — Checkpoint after every significant step
+## Rule 10 — Checkpoint and manage context
 
-- Summarize what was done, what's verified, what's left.
-- Don't continue from a state you can't describe back.
-- If you lose track, stop and restate.
+- Checkpoint at each workflow phase boundary (design, tests, implementation, cleanup) and after any significant step: what was done, what's verified, what's left.
+- Don't continue from a state you can't describe back. If you lose track, stop and restate.
+- When context is getting long or quality is slipping, summarise and continue in a fresh session rather than pushing on. Say so; don't do it silently.
 
 ## Rule 11 — Match the codebase's conventions, even if you disagree
 
