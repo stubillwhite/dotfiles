@@ -98,7 +98,7 @@ Core principle: Functional programming with immutable data. Self-documenting cod
 
 # Architecture and structure
 
-Applies to new code and to explicitly requested refactors; in an existing codebase, Rule 9 still wins.
+Applies to new modules and to explicitly requested refactors, not to small additions or one-off scripts; in an existing codebase, Rule 9 still wins. Where these bullets conflict with Rule 2, Rule 2 wins for anything small enough to read in one sitting.
 
 - Dependencies point one way. Record layers in a map and enforce it with an architecture test that fails on a violation or an unassigned module. Apply the same rule inside packages.
 - Functional core, imperative shell: I/O (database, files, network, subprocess, UI framework) at the edges; logic as pure functions over plain values. Separate fetching from computing.
