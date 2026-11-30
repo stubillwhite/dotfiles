@@ -93,7 +93,7 @@ Core principle: Functional programming with immutable data. Self-documenting cod
 - Prefer small pure functions wherever possible
 - Avoid nested if/else - use early returns or composition
 - No comments that restate the code. Comment only the non-obvious why (a workaround, a constraint, a surprising choice), and never edit or delete existing comments unless the change makes them wrong.
-- Prefer options objects over positional parameters
+- Prefer options objects over positional parameters (keyword-only arguments in Python, a record or builder in Java)
 - Use functional idioms (map, filter, reduce) over loops
 
 # Architecture and structure
@@ -107,7 +107,7 @@ Applies to new code and to explicitly requested refactors; in an existing codeba
 - Confine frameworks (UI, ORM) to the edge so the core is testable headless.
 - Replace type/provider if-chains with a registry of pure functions keyed by a closed enum.
 - Closed vocabularies are enums, not strings. Derive names (columns, keys) from one helper. Pin persisted values with a test.
-- Use frozen dataclasses or TypedDicts for data crossing layer boundaries, not dict[str, Any].
+- Use immutable typed records for data crossing layer boundaries, not untyped maps or dicts (frozen dataclass or TypedDict in Python, record in Java, case class in Scala).
 - Prefer an executable rule to prose: if a convention matters, add a test that fails when it is broken. Prefer a small test to a new dependency.
 
 # Refactoring
