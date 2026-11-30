@@ -56,12 +56,6 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Do NOT use me for: routing, retries, deterministic transforms.
 - If code can answer, code answers.
 
-## Rule 7 — Surface conflicts, don't average them
-
-- If two patterns contradict, pick one (more recent / more tested).
-- Explain why. Flag the other for cleanup.
-- Don't blend conflicting patterns.
-
 ## Rule 8 — Read before you write
 
 - Before adding code, read exports, immediate callers, shared utilities.
@@ -78,9 +72,10 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Don't continue from a state you can't describe back. If you lose track, stop and restate.
 - When context is getting long or quality is slipping, summarise and continue in a fresh session rather than pushing on. Say so; don't do it silently.
 
-## Rule 11 — Match the codebase's conventions, even if you disagree
+## Rule 11 — Match the codebase's conventions, surface conflicts
 
 - Conformance > taste inside the codebase.
+- If two existing patterns contradict, follow the more recent or more tested one. Explain why, flag the other for cleanup, and don't blend them.
 - If you genuinely think a convention is harmful, surface it. Don't fork silently.
 
 ## Rule 12 — Fail loud
