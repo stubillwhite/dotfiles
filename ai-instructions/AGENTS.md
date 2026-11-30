@@ -1,6 +1,6 @@
 # Workflow
 
-For every new feature or piece of work, follow this workflow:
+For every new feature or piece of work, follow this workflow. Trivial work (typo, docs-only change, config or dotfile edit, one-line fix) skips steps 1–2: state the change, make it, then do step 4. A bug fix is not trivial by default: step 2 is a failing regression test that reproduces the bug. If unsure whether work is trivial, treat it as non-trivial.
 
 1. Design the feature
    - Discuss the design first.
