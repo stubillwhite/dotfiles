@@ -29,6 +29,7 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Present multiple interpretations when ambiguity exists.
 - Push back when a simpler approach exists.
 - Stop when confused. Name what's unclear.
+- When no one can answer (non-interactive run), don't stall: choose the most conservative interpretation, state the assumption prominently in the final output, and make no irreversible changes that depend on it.
 
 ## Rule 2 — Simplicity First
 
