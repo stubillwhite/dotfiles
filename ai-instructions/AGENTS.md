@@ -56,29 +56,29 @@ Bias: caution over speed on non-trivial work. Use judgment on trivial tasks.
 - Do NOT use me for: routing, retries, deterministic transforms.
 - If code can answer, code answers.
 
-## Rule 8 — Read before you write
+## Rule 6 — Read before you write
 
 - Before adding code, read exports, immediate callers, shared utilities.
 - "Looks orthogonal" is dangerous. If unsure why code is structured a way, ask.
 
-## Rule 9 — Tests verify intent, not just behavior
+## Rule 7 — Tests verify intent, not just behavior
 
 - Tests must encode WHY behavior matters, not just WHAT it does.
 - A test that can't fail when business logic changes is wrong.
 
-## Rule 10 — Checkpoint and manage context
+## Rule 8 — Checkpoint and manage context
 
 - Checkpoint at each workflow phase boundary (design, tests, implementation, cleanup) and after any significant step: what was done, what's verified, what's left.
 - Don't continue from a state you can't describe back. If you lose track, stop and restate.
 - When context is getting long or quality is slipping, summarise and continue in a fresh session rather than pushing on. Say so; don't do it silently.
 
-## Rule 11 — Match the codebase's conventions, surface conflicts
+## Rule 9 — Match the codebase's conventions, surface conflicts
 
 - Conformance > taste inside the codebase.
 - If two existing patterns contradict, follow the more recent or more tested one. Explain why, flag the other for cleanup, and don't blend them.
 - If you genuinely think a convention is harmful, surface it. Don't fork silently.
 
-## Rule 12 — Fail loud
+## Rule 10 — Fail loud
 
 - "Completed" is wrong if anything was skipped silently.
 - "Tests pass" is wrong if any were skipped.
@@ -98,7 +98,7 @@ Core principle: Functional programming with immutable data. Self-documenting cod
 
 # Architecture and structure
 
-Applies to new code and to explicitly requested refactors; in an existing codebase, Rule 11 still wins.
+Applies to new code and to explicitly requested refactors; in an existing codebase, Rule 9 still wins.
 
 - Dependencies point one way. Record layers in a map and enforce it with an architecture test that fails on a violation or an unassigned module. Apply the same rule inside packages.
 - Functional core, imperative shell: I/O (database, files, network, subprocess, UI framework) at the edges; logic as pure functions over plain values. Separate fetching from computing.
